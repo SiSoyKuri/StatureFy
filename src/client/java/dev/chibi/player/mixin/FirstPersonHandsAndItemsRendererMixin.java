@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
 import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.InteractionHand;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -26,12 +26,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(FirstPersonHandsAndItemsRenderer.class)
 public abstract class FirstPersonHandsAndItemsRendererMixin {
 
-    @Inject(method = "renderPlayerArm",
+    // In 26.4 the swing helpers position the arm before the first direct translation.
+    @Inject(method = "submitPlayerArm",
         at = @At(value = "INVOKE",
             target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(FFF)V",
-            ordinal = 0, shift = At.Shift.AFTER))
+            ordinal = 0, shift = At.Shift.BEFORE))
     private void staturefy$scaleVanillaArm(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords,
-        float inverseArmHeight, float attackValue, HumanoidArm arm, PlayerRenderState playerState, CallbackInfo ci) {
+        float inverseArmHeight, float attackValue, InteractionHand hand, HumanoidArm arm, PlayerRenderState playerState, CallbackInfo ci) {
         if (staturefy$skip(arm, playerState)) {
             return;
         }
@@ -46,12 +47,12 @@ public abstract class FirstPersonHandsAndItemsRendererMixin {
         staturefy$apply(poseStack);
     }
 
-    @Inject(method = "renderMap",
+    @Inject(method = "submitMap",
         at = @At(value = "INVOKE",
             target = "Lcom/mojang/blaze3d/vertex/PoseStack;scale(FFF)V",
             ordinal = 0, shift = At.Shift.AFTER))
     private void staturefy$scaleHeldMap(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords,
-        ItemStack stack, boolean mainHand, FirstPersonHandsAndItemsRenderState state, CallbackInfo ci) {
+        boolean mainHand, FirstPersonHandsAndItemsRenderState state, CallbackInfo ci) {
         staturefy$apply(poseStack);
     }
 

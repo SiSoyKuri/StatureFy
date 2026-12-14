@@ -150,8 +150,8 @@ public final class StaturefyConfigScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         int center = width / 2;
         int panelWidth = Math.min(width - Math.round(24 * uiScale()), contentWidth(uiScale()) + Math.round(40 * uiScale()));
         int left = center - panelWidth / 2;
@@ -166,8 +166,8 @@ public final class StaturefyConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         int center = width / 2;
         int panelWidth = Math.min(width - Math.round(24 * uiScale()), contentWidth(uiScale()) + Math.round(40 * uiScale()));
         int left = center - panelWidth / 2;
@@ -183,7 +183,7 @@ public final class StaturefyConfigScreen extends Screen {
 
         if (previewBox != null && previewProfile != null
                 && System.currentTimeMillis() < previewShowUntil) {
-            drawPreviewBox(graphics, mouseX, mouseY, partialTick, previewProfile,
+            drawPreviewBox(graphics, graphics.mouseX(), graphics.mouseY(), graphics.partialTicks(), previewProfile,
                 previewBox[0], previewBox[1], previewBox[2], previewBox[3]);
         }
     }
@@ -277,10 +277,10 @@ public final class StaturefyConfigScreen extends Screen {
         }
 
         @Override
-        protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        protected void extractContents(GuiGraphicsExtractor graphics) {
             boolean on = StaturefyConfig.firstPersonHandScale();
             graphics.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), on ? 0xFFF2B138 : 0xFF333333);
-            if (isHoveredOrFocused()) {
+            if ((isHovered() || isFocused())) {
                 graphics.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), on ? 0xFFFFC65C : 0xFF3D3D3D);
             }
             graphics.fill(getX(), getY() + getHeight() - 2, getX() + getWidth(), getY() + getHeight(), on ? 0xFF8A5A1D : 0xFF1F1F1F);
@@ -308,9 +308,9 @@ public final class StaturefyConfigScreen extends Screen {
         }
 
         @Override
-        protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        protected void extractContents(GuiGraphicsExtractor graphics) {
             graphics.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), 0xFFF2B138);
-            if (isHoveredOrFocused()) {
+            if ((isHovered() || isFocused())) {
                 graphics.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), 0xFFFFC65C);
             }
             graphics.fill(getX(), getY() + getHeight() - 2, getX() + getWidth(), getY() + getHeight(), 0xFF8A5A1D);

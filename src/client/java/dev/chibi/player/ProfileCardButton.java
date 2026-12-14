@@ -31,13 +31,13 @@ final class ProfileCardButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         int x = getX();
         int y = getY();
         int right = x + getWidth();
         int bottom = y + getHeight();
         boolean active = selected.getAsBoolean();
-        int bg = isHoveredOrFocused() ? 0xFF383838 : 0xFF333333;
+        int bg = (isHovered() || isFocused()) ? 0xFF383838 : 0xFF333333;
         int inset = Math.max(1, Math.round(2 * u));
         int corner = Math.max(1, Math.round(2 * u));
 

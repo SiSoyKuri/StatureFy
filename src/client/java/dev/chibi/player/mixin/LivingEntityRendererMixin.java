@@ -5,6 +5,7 @@ import dev.chibi.player.AvatarPreviewDuck;
 import dev.chibi.player.BodyProfile;
 import dev.chibi.player.BodyProfiles;
 import dev.chibi.player.StaturefyConfig;
+import dev.chibi.player.StaturefyRenderContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -39,6 +40,7 @@ public abstract class LivingEntityRendererMixin {
         }
         BodyProfile forced = ((AvatarPreviewDuck) avatar).staturefy$previewProfile();
         BodyProfile profile = forced != null ? forced : StaturefyConfig.profileFor(avatar);
+        StaturefyRenderContext.push(profile);
         poseStack.pushPose();
         if (profile.bodyScaleY() != 1.0F && state.nameTagAttachment != null) {
             // The name tag is submitted inside this scaled pose, so its anchor
@@ -117,6 +119,7 @@ public abstract class LivingEntityRendererMixin {
                 state.nameTagAttachment = staturefy$originalNameTagAttachment;
                 staturefy$originalNameTagAttachment = null;
             }
+            StaturefyRenderContext.pop();
             poseStack.popPose();
         }
     }

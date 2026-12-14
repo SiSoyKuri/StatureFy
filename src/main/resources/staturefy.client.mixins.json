@@ -11,7 +11,10 @@
     "ModelFeatureRendererMixin",
     "ModelMixin",
     "SmoothPlayerAnimationsPaletteMixin",
-    "PatPatRendererMixin"
+    "PatPatRendererMixin",
+    "EssentialMatrixAccess",
+    "EssentialModelRendererAnchorMixin",
+    "EssentialCosmeticBoneMixin"
   ],
   "injectors": {
     "defaultRequire": 1

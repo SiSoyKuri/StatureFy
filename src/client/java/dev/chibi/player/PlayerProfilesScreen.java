@@ -70,8 +70,8 @@ public final class PlayerProfilesScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         int center = width / 2;
         int left = Math.max(12, center - 180);
         int right = Math.min(width - 12, center + 180);
@@ -85,8 +85,8 @@ public final class PlayerProfilesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         graphics.centeredText(font, Component.translatable("staturefy.players.help"), width / 2, 38, 0xFFD0D0D0);
         graphics.fill(Math.max(12, width / 2 - 150), 48, Math.min(width - 12, width / 2 + 150), 49,
             0xFFFFB52D);
