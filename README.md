@@ -1,155 +1,118 @@
-# StatureFy
+# StatureFy 1.2.2
+
+**Visual player statures for Minecraft Java Edition — Fabric, Forge and NeoForge.**
+
+StatureFy changes the rendered proportions of players, not their gameplay hitbox, collision box or interaction reach. Choose **Chibi, Teen, Vanilla, Tall, Enderman or Chunky** for your player, globally, or for selected players. Adjust first-person hand scale, optionally change visual camera height, and share statures with compatible clients. The menu includes a live preview and a player list.
+
+[Download StatureFy 1.2.2](https://github.com/SiSoyKuri/StatureFy/releases/tag/1.2.2) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/staturefy) · [Modrinth](https://modrinth.com/mod/staturefy)
+
+> **Multiplayer:** you can use the visual client mod on vanilla servers, subject to their rules. Other players see your chosen appearance only when they use a compatible StatureFy client and stature sharing is available/enabled (e.g. a compatible server-side mod or StatureFy-Relay). A vanilla client does not gain the custom model. This is not a guarantee of acceptance by every PvP server or anticheat. Camera height is visual; gameplay targeting remains vanilla rather than increasing reach.
+
+## Downloads and installation
+
+Download **one** JAR for your exact game version and loader. Put it in `mods`, replacing any older StatureFy JAR. Do not mix builds.
+
+| Minecraft | Java | Fabric Loader tested | Fabric API tested | Forge tested | NeoForge tested |
+|---|---:|---|---|---|---|
+| 1.20.1 | 17 | 0.20.1 | 0.92.13 | 47.4.29 | 47.1.106 |
+| 1.21.1 | 21 | 0.20.1 | 0.116.19 | — | 21.1.268 |
+| 1.21.11 | 21 | 0.20.1 | 0.141.7 | — | 21.11.48 |
+| 26.1.2 | 25 | 0.20.1 | 0.155.5 | — | 26.1.2.130 |
+| 26.2 | 25 | 0.20.1 | 0.160.0 | — | 26.2.0.95 |
+| 26.3 | 25 | 0.20.1 | 0.170.0 | — | 26.3.0.119 |
+| 26.4 | 25 | 0.20.1 | 0.170.1 (26.4.1 API build used in QA) | — | 26.4.0.34-beta |
 
-**StatureFy** is a **client-side Fabric mod** that lets players freely change the size of their own player model without affecting gameplay.
+Fabric requires Fabric API; Mod Menu is optional. Forge and NeoForge use their own matching loader, not Fabric API. Cloth Config is not a required dependency for these JARs. The minimum versions declared in the metadata are not a claim that every older or newer loader combination was tested. Only the exact Minecraft versions above are covered by this test matrix.
 
-Unlike mods that require server support, StatureFy works entirely on the client. Your hitbox, reach, collision, and every gameplay mechanic remain exactly the same. Only the rendered player model is scaled.
+## Compatibility: what was actually tested
 
-This allows you to create smaller (or larger) characters while keeping full compatibility with vanilla servers and most multiplayer environments.
+QA completed on December 27, 2026 using real Minecraft clients, fresh worlds, an RTX 5070 and the release candidate's exact rendering code. **15 Minecraft/loader builds completed in-world tests, 172 successful executions including repetitions and controls, 784 profile checks, 7,847 screenshots.** The final 1.2.2 artifacts differ from the tested candidates only in their loader version descriptor (removing the development version suffix); every other archived entry was verified byte-for-byte, and SHA-256 checksums are supplied.
 
-## ✨ Features
+Legend: **✓** = in-game runs completed with the listed supported version installed. **L** = limited test (loaded and player/armor behavior verified, not individual account cosmetics). **—** = not tested in this pairing; do not infer incompatibility, and do not assume support. The tests used independent mod groups, not all mods installed simultaneously.
 
-- 🧍 Scale your player model independently from gameplay.
-- 🌐 Fully client-side — no server installation required.
-- 📦 Works on vanilla servers.
-- ⚔️ No hitbox modifications.
-- 🎨 Designed to be compatible with popular animation and expression mods.
+| Minecraft / loader | Punchy + Moves Faces | SPA + FA Player + JE | HMI | Better Capes | Essential / Cosmetica | Touch'n Motion |
+|---|---|---|---|---|---|---|
+| 1.20.1 Fabric | ✓ | ✓ | — | ✓ | L / L | — |
+| 1.20.1 Forge | ✓ | ✓ | — | — | L / L | ✓ |
+| 1.20.1 NeoForge | — | ✓* | — | — | — / — | — |
+| 1.21.1 Fabric | ✓ | ✓ | ✓ | ✓ | L / L | ✓ |
+| 1.21.1 NeoForge | ✓ | ✓ | ✓ | — | L / L | ✓ |
+| 1.21.11 Fabric | ✓ | ✓ | ✓ | ✓ | L / L | ✓ |
+| 1.21.11 NeoForge | ✓ | ✓ | ✓ | — | L / L | — |
+| 26.1.2 Fabric | — | ✓ | ✓ | ✓ | L / L | ✓ |
+| 26.1.2 NeoForge | — | ✓ | ✓ | — | L / L | — |
+| 26.2 Fabric | ✓ | ✓ | ✓ | ✓ | L / L | ✓ |
+| 26.2 NeoForge | ✓ | ✓ | ✓ | — | L / L | — |
+| 26.3 Fabric | ✓ | ✓† | ✓ | ✓ | L / L | ✓ |
+| 26.3 NeoForge | ✓ | ✓ | ✓ | — | L / L | — |
+| 26.4 Fabric | ✓ | — | ✓ | ✓ (without SPA) | L / — | — |
+| 26.4 NeoForge | — | — | — | — | — / — | — |
 
----
+\* NeoForge 1.20.1 used the compatible Forge SPA 2.1.0, EMF 3.2.2 and ETF 7.1 builds in the test. This is not a separate official NeoForge SPA release.  
+† See the Java troubleshooting note below.
 
-# Compatibility
+### Tested third-party versions
 
-StatureFy has been built with compatibility in mind and works alongside the following projects:
+| Project | Version used | Scope |
+|---|---|---|
+| [Punchy](https://modrinth.com/mod/punchy-fpa) | 3.2c; 3.2d (Fabric 26.4) | First-person hand scale on/off and perspective changes; see matrix. |
+| [Punchy Moves](https://modrinth.com/mod/punchymoves) / Faces | 1.1 + bundled Expressions 1.0.9; 1.1d + Expressions 1.1.0 (Fabric 26.4) | Actual face/head transformations and real skin rendering, with Just Expressions disabled for the isolated Faces probes. |
+| [SmoothPlayerAnimations](https://modrinth.com/mod/smoothplayeranimations) | 2.1.0 | CEM Engine on/off, cape physics on/off, six statures, armor, head, swimming and cape placement in tested configurations. |
+| [FA: Player Extension](https://modrinth.com/resourcepack/fa-player-extension) | 1.1 | Resource pack loaded in SPA tests with the compatible EMF/ETF pair. |
+| [Just Expressions](https://modrinth.com/resourcepack/just-expressions) | 1.2.1 | Tested separately from Punchy Faces; facial alignment, including with SPA CEM on/off on Fabric 26.3. |
+| Entity Model Features (EMF) / Entity Texture Features (ETF) | 3.3.17 / 7.2.11; legacy NeoForge 1.20.1: 3.2.2 / 7.1 | Model/texture rendering and preview behavior. Fabric 26.4 full-pack case also used 3.3.17 / 7.2.11. |
+| Hold My Items (HMI) | 6.0.1 | Hands on/off in eleven compatible Minecraft/loader combinations. |
+| Better Capes | 1.6.2 | Thirteen runs: Fabric 1.20.1 through 26.3 with SPA CEM and physics on/off; Fabric 26.4 without SPA. |
+| Essential Mod | 1.5.3 | Loaded and player/armor behavior tested; not all account-specific cosmetics or adjustment sliders were re-tested. |
+| [Cosmetica](https://modrinth.com/mod/cosmetica) | 2.0.2 | Loaded in supported configurations; authenticated accessory rendering was not fully tested. |
+| [Touch'n Motion](https://www.curseforge.com/minecraft/mc-mods/touch-and-motion) | 1.0.5 + EMF Compat Core 2.4.0 | Seven game/loader combinations completed; the specific fence-lean pose was not confirmed. |
+| Sodium | 0.8.15 (Fabric/NeoForge 1.21.11); 0.9.4 (Fabric 26.4) | In-game checks in those configurations, including actual Vulkan 26.4. Prior optimized-renderer fix retained. |
+| Embeddium / Rubidium | Legacy rendering-path checks | Mapped compatibility fixtures were checked, not all configurations in-game; no blanket claim. |
 
-## ✅ [Punchy](https://modrinth.com/mod/punchy-fpa)
+**Older, newer and unofficial versions of these mods were not exhaustively tested.** In particular, no official compatible Punchy Moves build was available in the tested setup for NeoForge 1.20.1, Fabric/NeoForge 26.1.2 or NeoForge 26.4. SPA had no official 26.4 counterpart in the matrix. The optional Actions & Beyond and Class Selector integrations are not part of this update.
 
-Fully compatible with **Punchy** animations.
+## What's fixed in 1.2.2
 
-## ✅ [Punchy Moves](https://modrinth.com/mod/punchymoves)
+- Fixed armor alignment: missing helmets on Chibi/Teen, stretched or floating Enderman helmets, and chestplates clipping into Chunky's torso in affected builds.
+- Corrected player preview and the Chibi tooltip appearing before a selection. Fixed 1.20.1 preview model creation exhausting EMF's repeated-model limit.
+- Improved SmoothPlayerAnimations with CEM on/off, including Chunky torso depth, armors, and facial expressions.
+- Fixed Enderman head distortion at extreme viewing angles, swimming proportions and name-tag height.
+- Fixed cape positioning, sudden cape movement, physics on/off and armor clearance for Chunky; corrected incorrectly mapped cape calls that could crash Fabric 1.21.11.
+- Fixed Punchy Moves Faces alignment for Chibi, Teen and Enderman, including the actual Fabric 26.4 rendering path. Verified the real facial layer without substituting Just Expressions.
+- Fixed a reproducible `Pose stack not empty` crash when Punchy Moves cancels player rendering during perspective changes in 1.21.1 Fabric/NeoForge.
+- Fixed startup conflict with optimized model-part rendering (Sodium), improved optional compatibility hooks, and retained the legacy renderer adaptation.
+- Restored Essential cosmetic discovery and adjustment controls in affected builds, and refined selected default cosmetic scales without replacing saved custom adjustments.
+- Improved Touch'n Motion compatibility with compatible resource packs, retaining the original visual-only gameplay behavior.
 
-Supports all animations from **Punchy Moves** while preserving the selected player scale.
+### Scenarios verified
 
-## ✅ [SmoothPlayerAnimations](https://modrinth.com/mod/smoothplayeranimations)
+- Launch, create and enter a new world, inspect all six statures and menu previews.
+- Four-piece armor, equipped items, first/third person, hand-scale on/off, camera-height on/off, extreme pitch, sprinting, crouching and swimming.
+- Vanilla/SPA cape with and without chestplate; CEM and cape physics toggles; Better Capes in listed pairings.
+- Punchy and Punchy Moves Faces actual layer alignment rather than generated eyes. In ten isolated compatible builds, Chibi/Teen/Enderman had 900/900 matching comparisons, plus actual Fabric 26.4 Vulkan proof. Four modified legacy pairings were retested twice, yielding 1,440/1,440 matching head/face comparisons across all six profiles.
+- SPA + FA Player and Just Expressions combinations were loaded and inspected separately; no claim that every facial animation of every resource pack was triggered.
+- Local client-to-client sharing in Fabric 26.4: six shared statures, individual Teen override, viewing shared statures disabled (Vanilla), re-enabled (Chunky), and remote name tags. No public server or server anticheat test.
+- Standing hitbox unchanged versus Vanilla in all tested profiles; the mod does not change interaction reach or gameplay aim.
 
-Compatible with **SmoothPlayerAnimations**, allowing both mods to work together without breaking player animations.
+### Known limits / troubleshooting
 
-## ✅ [FA: Player Extension](https://modrinth.com/resourcepack/fa-player-extension)
+- Fabric 26.3 intermittently experienced native Java crashes (jvm.dll, 0xc0000005 / 0xc0000409), including a matching run without StatureFy. Microsoft OpenJDK 25.0.5.1+2 completed all four targeted retries. This is not a proven universal fix or definitive attribution to Java alone. If a native crash persists, provide the crash report and exact Java/mod versions.
+- If Just Expressions shows black eyes, check Entity Texture Features' skin-transparency settings. Do not assume a missing expression is generated by StatureFy.
+- The specific Touch'n Motion fence-lean pose and all account-specific Essential/Cosmetica accessories remain unverified. Older third-party mod versions are not guaranteed compatible.
+- No finite test can guarantee no crashes on every modpack, server, device or graphics driver. If a problem appears, please [open an issue](https://github.com/SiSoyKuri/StatureFy/issues) with game/loader/StatureFy version, optional mod and resource-pack versions, configuration, steps, and the relevant `latest.log` or crash report (remove private data).
 
-Compatible with **FA: Player Extension** and its animation system.
+## Español
 
-## ✅ [Just Expressions](https://modrinth.com/resourcepack/just-expressions)
+**StatureFy 1.2.2** cambia las proporciones visuales del jugador sin modificar hitbox, colisiones ni alcance. Incluye seis estaturas, ajuste visual de cámara/manos, menú con vista previa y controles de estatura global, individual y compartida. Descarga un único JAR de la versión y loader exactos de la tabla.
 
-Facial expressions continue to work correctly while using StatureFy.
+Las tablas anteriores documentan las versiones de Minecraft, loaders y mods realmente probadas. **✓** significa que la combinación completó partidas; **L** indica prueba limitada (carga, modelo y armadura, no todos los cosméticos de una cuenta); **—** significa que no fue probada. No significa automáticamente que sea incompatible. No todas las versiones antiguas de los mods ni todas las combinaciones posibles se han comprobado.
 
-## ✅ Punchy Moves (Faces)
+Se corrigieron cascos, pecheras y capas mal posicionados, tamaño y animaciones de Enderman, nametags, vistas previas, expresiones reales de Punchy Moves y Just Expressions, profundidad de Chunky con SPA sin CEM, compatibilidad de cosméticos y crasheos de renderizado. Las pruebas incluyen seis estaturas, armadura, mano y cámara en primera persona, tercera persona, nado, carrera, agacharse, capas con físicas, CEM on/off y sincronización local. Los 15 JARs fueron verificados; las clases y demás recursos de la compilación probada no cambiaron al normalizar la versión final 1.2.2.
 
-Compatible with the facial animation extension included with Punchy Moves.
+**Advertencias:** en Fabric 26.3 se reprodujo un cierre nativo de Java incluso sin StatureFy; cuatro reintentos con Microsoft OpenJDK 25.0.5.1+2 funcionaron. Quedan sin verificar todos los cosméticos vinculados a cuentas y la pose concreta de apoyarse en la valla de Touch'n Motion. El mod no garantiza aprobación en todos los servidores PvP.
 
-## ✅ [Cosmetica](https://modrinth.com/mod/cosmetica)
+## Source and credits
 
-Cosmetica cosmetics automatically adjust to your selected player height.
+The existing main-branch Gradle project is an earlier Fabric source snapshot (26.3, 1.1.1); the 1.2.2 download assets are the verified multi-loader binaries. The release includes the final source-delta files for the last compatibility fixes, not a complete reproducible source tree for all 15 builds. Choose the JAR assets, not GitHub's automatic source archives, to install the mod.
 
-## ✅ [Touch'n Motion](https://www.curseforge.com/minecraft/mc-mods/touch-and-motion)
-
-The smooth animations and poses in different situations work for players of all heights in this mod! :)
-
----
-
-# Dependencies
-
-### Required
-
-- Fabric Loader
-- Fabric API
-- Cloth Config API
-
-### Optional
-
-- Mod Menu *(recommended for quick access to the configuration screen)*
-
----
-
-## How it works
-
-StatureFy only changes how player models are rendered on your client.
-
-Other players do **not** need to install StatureFy, and servers do not require any additional setup.
-
-Because the hitbox is never modified, gameplay remains completely vanilla while giving you complete freedom to customize your character's appearance.
-
----
-
-## Future Plans
-
-StatureFy is just getting started! Some planned features include:
-
-- 🌍 **Server-side visibility support**
-
-  A future update is planned to allow other players to see your height changes **without requiring them to install the mod**.
-
-  This will most likely be achieved through an optional **server plugin or server-side mod**, allowing all connected players to see height changes seamlessly.
-
-- ⚙️ Additional customization options.
-- 🎨 More scaling presets and configuration improvements.
-- 🤝 Even broader compatibility with animation and cosmetic mods.
-
----
-
-## Feedback
-
-Found a bug, compatibility issue, or have a feature suggestion?
-
-Feel free to open an Issue with as much information as possible.
-
-Feedback and contributions are always welcome!
-
----
-
-# Installation
-
-1. Install **Minecraft 26.3 or 1.21.11** with **Fabric Loader**.
-2. Install **Fabric API**.
-3. Install **Cloth Config API**.
-4. *(Optional)* Install **Mod Menu** for easy access to the configuration screen.
-5. Place the **StatureFy** JAR inside your `mods` folder.
-
----
-
-## Build from source
-
-### Requirements
-
-- JDK 25
-
-Run:
-
-```bash
-./gradlew build
-```
-
-The compiled JAR will be generated inside:
-
-```
-build/libs/
-```
-
----
-
-## Compatibility reports
-
-When reporting compatibility issues, please include:
-
-- Minecraft version
-- Fabric Loader version
-- Fabric API version
-- StatureFy version
-- Versions of the affected mods/resource packs
-- Your configuration
-- `latest.log`
-
-This information makes it much easier to reproduce and fix the issue.
-
----
-
-## License
-
-The source code is available under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+StatureFy source is licensed under the [MIT License](LICENSE). Included third-party resources retain their own licenses. **MineCrafter** by MadPixel Designs (PurePixel) is credited in the bundled unchanged original archive under its noncommercial terms; this GitHub distribution is free and noncommercial. Silkscreen includes its own license notice.
